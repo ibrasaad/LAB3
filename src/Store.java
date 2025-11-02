@@ -2,33 +2,39 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Store {
-    private ArrayList<User>[] user;
-    private ArrayList<Media>[] media;
+    private ArrayList<User> user;
+    private ArrayList<Media>  media;
 
 
-    public ArrayList<User>[] getUser() {
+    public ArrayList<User> getUser() {
+
         return user;
     }
 
-    public void setUser(ArrayList<User>[] user) {
-        this.user = user;
+    public void setUser(ArrayList<User> user) {
+       this.user=user;
     }
 
-    public ArrayList<Media>[] getMedia() {
+    public ArrayList<Media> getMedia() {
+
         return media;
     }
 
-    public void setMedia(ArrayList<Media>[] media) {
+    public void setMedia(ArrayList<Media> media) {
         this.media = media;
     }
 
 
-    public void addUser(ArrayList<User>[] user) {
+    public void addUser(ArrayList<User> user) {
 
+        if(this.user == null){
+            this.user = new ArrayList<>();
+        }
+        this.user.addAll(user);
 
     }
 
-    public ArrayList<User>[] DisplayUser() {
+    public ArrayList<User> DisplayUser() {
         return user;
     }
 
@@ -36,7 +42,7 @@ public class Store {
 
     }
 
-    public ArrayList<Media>[] DisplayMedia() {
+    public ArrayList<Media> DisplayMedia() {
         return media;
     }
 
@@ -46,9 +52,10 @@ public class Store {
 
     @Override
     public String toString() {
-        return "Store : " +
-                "user=" + Arrays.toString(user) +
-                ", media=" + Arrays.toString(media) ;
+        return "Store{" +
+                "user=" + user +
+                ", media=" + media +
+                '}';
     }
 }
 

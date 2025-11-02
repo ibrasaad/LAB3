@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Book extends Media {
     private int stock;
@@ -7,45 +8,33 @@ public class Book extends Media {
 
     public int getStock() {
         return stock;
-    }
+    }                                                   //8
 
     public void setStock(int stock) {
         this.stock = stock;
-    }
+    }                                                   //8
 
     public void addReview(Review r){
         //    private String title;
         //    private String auteur;
         //    private String ISBN;
         //    private double price;
-        reviews.add(0,r);
-        reviews.add(1,r);
-        reviews.add(2,r);
-        reviews.add(3,r);
-
-
-
-
+        reviews = new ArrayList<>();
+        reviews.add(r);
     }
     // notes
     public double getAverageRating (){
-        double ratings= reviews.get(0).getRating()+
-        reviews.get(1).getRating()+
-        reviews.get(2).getRating()+
-        reviews.get(3).getRating();
+        double avgrating=0;
 
+        for (int i=0; i< reviews.size(); i++){
+            avgrating=avgrating+reviews.get(i).getRating();  //4
+        }
 
-        ratings=ratings/4;
-
-
-
-    return ratings ;
-
+     return avgrating/reviews.size() ;
     }
     //notes
     public void purchase (User user){
-
-        restock(-1);
+        user.setPurcahseMedialist(user.getShoppingCart());
     }
 
     public boolean isBestSeller () {

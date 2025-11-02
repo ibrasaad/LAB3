@@ -4,7 +4,6 @@ public class User {
     private String username;
     private String email;
     private ArrayList <Media> purcahseMedialist = new ArrayList<>();
-    // Media [] purcahseMedialist;
     private ArrayList <Media> ShoppingCart = new ArrayList<>();// Media [] ShoppingCart;
 
     public String getUsername() {
@@ -40,16 +39,30 @@ public class User {
     }
 
     public void setShoppingCart(ArrayList<Media> shoppingCart) {
+
         ShoppingCart = shoppingCart;
     }
 
     public void addToCart(Media media){
+        if(this.ShoppingCart == null){
+            this.ShoppingCart = new ArrayList<>();
+        }
+        this.ShoppingCart.add(media);
 
     }
     public void RemoveFromCart(Media media){
+        if(this.ShoppingCart != null){
+            this.ShoppingCart.remove(media);
+        }
     }
     public void CheckOut(){
-
+        if(this.ShoppingCart == null){
+            System.out.println(" Shopping Cart is Empty");
+        }
+        else{
+            System.out.println("PurcahseMedialist is : "+getPurcahseMedialist());
+            se
+        }
     }
 
     @Override
@@ -57,6 +70,6 @@ public class User {
         return "Username: " + getUsername() + "\n" +
                 "Email: " + getEmail() + "\n" +
                 "ShoppingCart: " + getShoppingCart() + "\n" +
-                "PurcahseMedialist : " + getPurcahseMedialist() + "\n";
+                "PurcahseMedialist : " + getPurcahseMedialist() + "\n" ;
     }
 }
